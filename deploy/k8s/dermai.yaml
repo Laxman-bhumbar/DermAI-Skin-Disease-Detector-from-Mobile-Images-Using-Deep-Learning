@@ -1,0 +1,25 @@
+# Minimal Kubernetes example (NOT applied/tested in the authoring environment). Create the secret first:
+#   kubectl create secret generic dermai-secrets --from-literal=SECRET_KEY=... --from-literal=DATABASE_URL=...
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: dermai-api }
+spec:
+  replicas: 2
+  selector: { matchLabels: { app: dermai-api } }
+  template:
+    metadata: { labels: { app: dermai-api } }
+    spec:
+      containers:
+        - name: api
+          image: REGISTRY/dermai-api:latest
+          ports: [{ containerPort: 8000 }]
+          envFrom: [{ secretRef: { name: dermai-secrets } }]
+          env: [{ name: STORAGE_BACKEND, value: s3 }]
+          readinessProbe: { httpGet: { path: /api/health/ready, port: 8000 } }
+          livenessProbe: { httpGet: { path: /api/health, port: 8000 } }
+          resources: { requests: { cpu: 500m, memory: 1Gi }, limits: { memory: 4Gi } }
+---
+apiVersion: v1
+kind: Service
+metadata: { name: dermai-api }
+spec: { selector: { app: dermai-api }, ports: [{ port: 8000, targetPort: 8000 }] }

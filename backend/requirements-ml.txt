@@ -1,0 +1,9 @@
+# Deep-learning stack (training, evaluation, Grad-CAM, model inference).
+# Windows: `pip install torch torchvision` installs the default build; for an NVIDIA GPU use the
+# selector at https://pytorch.org/get-started/locally/ instead.
+torch>=2.2
+torchvision>=0.17
+timm>=0.9.16
+matplotlib>=3.8
+tabulate>=0.9
+mlflow>=2.11

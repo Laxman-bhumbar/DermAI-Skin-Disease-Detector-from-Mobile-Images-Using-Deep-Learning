@@ -1,0 +1,42 @@
+{
+  "dataset_version": "5f569b036afa",
+  "source_zip": "C:\\Users\\laxman\\Downloads\\datasets\\imgs_part_1.zip",
+  "source_metadata": "C:\\Users\\laxman\\Downloads\\datasets\\metadata.csv",
+  "image_column": "img_id",
+  "label_column": "diagnostic",
+  "group_column": "patient_id",
+  "seed": 42,
+  "n_images": 911,
+  "n_classes": 6,
+  "split_counts": {
+    "train": 649,
+    "val": 131,
+    "test": 131
+  },
+  "split_class_counts": {
+    "test": {
+      "ACK": 24,
+      "BCC": 77,
+      "MEL": 4,
+      "NEV": 6,
+      "SCC": 16,
+      "SEK": 4
+    },
+    "train": {
+      "ACK": 119,
+      "BCC": 385,
+      "MEL": 15,
+      "NEV": 29,
+      "SCC": 77,
+      "SEK": 24
+    },
+    "val": {
+      "ACK": 24,
+      "BCC": 78,
+      "MEL": 3,
+      "NEV": 6,
+      "SCC": 15,
+      "SEK": 5
+    }
+  }
+}

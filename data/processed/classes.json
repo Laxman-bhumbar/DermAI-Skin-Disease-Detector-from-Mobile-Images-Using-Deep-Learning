@@ -1,0 +1,18 @@
+{
+  "classes": [
+    "ACK",
+    "BCC",
+    "MEL",
+    "NEV",
+    "SCC",
+    "SEK"
+  ],
+  "counts": {
+    "BCC": 540,
+    "ACK": 167,
+    "SCC": 108,
+    "NEV": 41,
+    "SEK": 33,
+    "MEL": 22
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "name": "TEMPLATE - fill with a clinician-approved protocol",
+  "enabled": false,
+  "low_confidence_threshold": 0.5,
+  "class_risk": {
+    "ACK": null,
+    "BCC": null,
+    "MEL": null,
+    "NEV": null,
+    "SCC": null,
+    "SEK": null
+  },
+  "allowed_values": [
+    "Low Risk",
+    "Moderate Risk",
+    "High Risk"
+  ]
+}

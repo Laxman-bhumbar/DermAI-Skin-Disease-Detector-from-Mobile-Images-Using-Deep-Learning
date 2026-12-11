@@ -1,0 +1,37 @@
+# docker compose up --build        (reads secrets from .env; nothing is hard-coded here)
+services:
+  db:
+    image: postgres:16-alpine
+    environment: { POSTGRES_USER: dermai, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?set in .env}", POSTGRES_DB: dermai }
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U dermai"], interval: 5s, retries: 10 }
+  api:
+    build: { context: ., dockerfile: backend/Dockerfile, args: { WITH_ML: "${WITH_ML:-0}" } }
+    env_file: .env
+    environment:
+      DATABASE_URL: "postgresql+psycopg2://dermai:${POSTGRES_PASSWORD}@db:5432/dermai"
+      DATA_DIR: /app/data
+      MODEL_DIR: /app/ml/artifacts
+    volumes: [appdata:/app/data, "./ml/artifacts:/app/ml/artifacts"]
+    depends_on: { db: { condition: service_healthy } }
+    ports: ["8000:8000"]
+  web:
+    build: { context: frontend }
+    depends_on: [api]
+    ports: ["8080:80"]
+  prometheus:
+    image: prom/prometheus:v2.53.0
+    volumes: ["./deploy/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
+    ports: ["9090:9090"]
+  grafana:
+    image: grafana/grafana:11.1.0
+    environment: { GF_SECURITY_ADMIN_PASSWORD: "${GRAFANA_ADMIN_PASSWORD:?set in .env}" }
+    volumes: ["./deploy/grafana/datasource.yml:/etc/grafana/provisioning/datasources/ds.yml:ro"]
+    ports: ["3000:3000"]
+  minio:   # optional S3-compatible store for local dev: set STORAGE_BACKEND=s3, S3_ENDPOINT_URL=http://minio:9000
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment: { MINIO_ROOT_USER: "${AWS_ACCESS_KEY_ID:-minio}", MINIO_ROOT_PASSWORD: "${AWS_SECRET_ACCESS_KEY:-change-me-please}" }
+    profiles: ["s3"]
+    ports: ["9000:9000", "9001:9001"]
+volumes: { pgdata: {}, appdata: {} }

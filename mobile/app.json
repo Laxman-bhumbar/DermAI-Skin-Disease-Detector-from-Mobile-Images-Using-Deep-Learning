@@ -1,0 +1,2 @@
+{ "expo": { "name": "DermAI", "slug": "dermai-mobile", "version": "1.0.0", "orientation": "portrait", "plugins": ["expo-camera", "expo-image-picker"],
+  "extra": { "apiUrl": "http://YOUR-PC-LAN-IP:8000" } } }
